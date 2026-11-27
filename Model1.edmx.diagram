@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="03ad663d4c074c4d967317938669be81" Name="Diagram1" ZoomLevel="81">
+        <EntityTypeShape EntityType="LombardDB2Model.Categories" Width="1.5" PointX="2.875" PointY="0.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.Clients" Width="1.5" PointX="2.875" PointY="7.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.Employes" Width="1.5" PointX="0.5" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.Pawns" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.Payments" Width="1.5" PointX="6" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.Sales" Width="1.5" PointX="8.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LombardDB2Model.sysdiagrams" Width="1.5" PointX="9.375" PointY="7.75" IsExpanded="true" />
+        <AssociationConnector Association="LombardDB2Model.FK_Pawns_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="LombardDB2Model.FK_Pawns_Clients" ManuallyRouted="false" />
+        <AssociationConnector Association="LombardDB2Model.FK_Pawns_Employes" ManuallyRouted="false" />
+        <AssociationConnector Association="LombardDB2Model.FK_Sales_Employes" ManuallyRouted="false" />
+        <AssociationConnector Association="LombardDB2Model.FK_Payments_Pawns" ManuallyRouted="false" />
+        <AssociationConnector Association="LombardDB2Model.FK_Sales_Pawns" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="LombardDB2Model.UserLogs" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="LombardDB2Model.SystemSettings" Width="1.5" PointX="7.375" PointY="0.75" />
+        <EntityTypeShape EntityType="LombardDB2Model.PawnsArchive" Width="1.5" PointX="5.375" PointY="8.75" />
+        <EntityTypeShape EntityType="LombardDB2Model.PaymentsArchive" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="LombardDB2Model.SalesArchive" Width="1.5" PointX="7.375" PointY="10.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

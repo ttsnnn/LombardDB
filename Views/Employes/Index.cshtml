@@ -1,0 +1,86 @@
+﻿@model IEnumerable<LombardDB.Employes>
+
+@{
+    ViewBag.Title = "Співробітники";
+}
+
+<h2>Співробітники</h2>
+
+<a href="@Url.Action("PerformanceReport", "Employes")" class="btn btn-danger" style="margin-bottom: 15px;">
+    <i class="glyphicon glyphicon-stats"></i> Завантажити звіт по продажах (PDF)
+</a>
+
+<div class="well">
+    <div class="btn-group">
+        @Html.ActionLink("Усі співробітники", "Index", null, new { @class = "btn btn-default" })
+
+        @Html.ActionLink("Тільки Оцінювачі", "Index", new { positionFilter = "Оцінювач" }, new { @class = "btn btn-primary" })
+    </div>
+</div>
+
+<p>
+    @Html.ActionLink("Додати", "Create")
+</p>
+<table class="table table-striped">
+    <tr>
+        <th>ПІБ</th>
+        <th>Посада</th>
+        <th>Застави (к-ть)</th>
+        <th>Продажі (к-ть / сума)</th>
+        <th>Логін</th>
+        <th>Пароль</th>
+        <th>Дії</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var pawnCounts = ViewBag.PawnCounts as Dictionary<int, int>;
+        var salesSums = ViewBag.SalesSums as Dictionary<int, decimal>;
+        var salesCounts = ViewBag.SalesCounts as Dictionary<int, int>;
+
+        int pCount = (pawnCounts != null && pawnCounts.ContainsKey(item.EmployeeID)) ? pawnCounts[item.EmployeeID] : 0;
+        decimal sSum = (salesSums != null && salesSums.ContainsKey(item.EmployeeID)) ? salesSums[item.EmployeeID] : 0;
+        int sCount = (salesCounts != null && salesCounts.ContainsKey(item.EmployeeID)) ? salesCounts[item.EmployeeID] : 0;
+
+        <tr>
+            <td><strong>@Html.DisplayFor(modelItem => item.PIP)</strong></td>
+            <td>@Html.DisplayFor(modelItem => item.Position)</td>
+
+            <td style="text-align:center">
+                <a href="@Url.Action("EmployeePawns", new { id = item.EmployeeID })" class="label label-info" title="Переглянути список застав">
+                    @pCount застав
+                </a>
+            </td>
+
+            <td>
+                @sCount шт. / <span class="text-success">@sSum.ToString("N2") грн</span>
+            </td>
+
+            <td><mark>@Html.DisplayFor(modelItem => item.Login)</mark></td>
+            <td style="font-family: monospace;">@Html.DisplayFor(modelItem => item.Password)</td>
+
+            <td>
+                @Html.ActionLink("Змінити", "Edit", new { id = item.EmployeeID }) |
+                @Html.ActionLink("Видалити", "Delete", new { id = item.EmployeeID })
+            </td>
+        </tr>
+    }
+</table>
+
+@{
+    var salesSumsFinal = ViewBag.SalesSums as Dictionary<int, decimal>;
+    if (salesSumsFinal != null && salesSumsFinal.Any())
+    {
+        var bestEmployeeId = salesSumsFinal.OrderByDescending(x => x.Value).First().Key;
+        var bestEmployee = Model.FirstOrDefault(e => e.EmployeeID == bestEmployeeId);
+
+        if (bestEmployee != null)
+        {
+            <div class="alert alert-warning" style="margin-top:20px;">
+                <i class="glyphicon glyphicon-star"></i>
+                <strong>Кращий продавець місяця:</strong> @bestEmployee.PIP (@salesSumsFinal[bestEmployeeId].ToString("N2") грн)
+            </div>
+        }
+    }
+}

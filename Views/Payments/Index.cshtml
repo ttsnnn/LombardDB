@@ -1,0 +1,107 @@
+﻿@model IEnumerable<LombardDB.Payments>
+
+@{
+    ViewBag.Title = "Виплати";
+}
+
+<h2>Виплати</h2>
+
+<div class="row" style="margin: 15px 0;">
+    <div class="col-md-4">
+        <div class="panel panel-info">
+            <div class="panel-heading">Загальна сума виплат</div>
+            <div class="panel-body">
+                <h3 style="margin:0">@ViewBag.TotalAmount.ToString("N2") грн</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="panel panel-warning">
+            <div class="panel-heading">Виплат за сьогодні</div>
+            <div class="panel-body">
+                <h3 style="margin:0">@ViewBag.TodayCount шт.</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="@Url.Action("ExportPaymentsPdf", "Payments")" class="btn btn-success">
+    <i class="glyphicon glyphicon-usd"></i> Касовий звіт (PDF)
+</a>
+
+<div class="well">
+    <div class="row">
+        <div class="col-md-6">
+            @using (Html.BeginForm("Index", "Payments", FormMethod.Get, new { @class = "form-inline" }))
+            {
+                <label>Історія договору: </label>
+                @Html.DropDownList("filterPawnId", (SelectList)ViewBag.PawnID, "Виберіть товар...", new { @class = "form-control" })
+                <input type="submit" value="Показати" class="btn btn-info" />
+                @Html.ActionLink("Скинути", "Index", null, new { @class = "btn btn-default" })
+            }
+        </div>
+
+        <div class="col-md-6 text-right">
+            <div class="alert alert-success" style="display:inline-block; padding: 10px; margin-bottom:0">
+                <strong>Комісія за сьогодні:</strong> @ViewBag.TodayCommission.ToString("N2") грн
+            </div>
+        </div>
+    </div>
+</div>
+
+<p>
+    @Html.ActionLink("Додати", "Create")
+</p>
+
+@if (ViewBag.CurrentPawn != null)
+{
+    <div class="alert alert-warning">
+        Показано історію виплат для: <strong>@ViewBag.CurrentPawn</strong>
+    </div>
+}
+
+<table class="table table-bordered table-hover">
+    <tr class="active">
+        <th>Дата оплати</th>
+        <th>Товар та Категорія</th>
+        <th>Клієнт</th>
+        <th>Сума (грн)</th>
+        <th>Тип платежу</th>
+        <th>Опис товару</th>
+        <th>Дії</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentDate)
+            </td>
+            <td>
+                @item.Pawns.ItemDescription<br />
+            <span class="label label-default">@item.Pawns.Categories.CategoryName</span>
+        </td>
+        <td>
+            @item.Pawns.Clients.LastName @item.Pawns.Clients.FirstName
+        </td>
+        <td>@item.Amount.ToString("N2")</td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PaymentType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Pawns.ItemDescription)
+        </td>
+        <td>
+            @Html.ActionLink("Змінити", "Edit", new { id = item.PaymentID }) |
+            @Html.ActionLink("Деталі", "Details", new { id = item.PaymentID })
+
+            @if (Session["UserRole"] as LombardDB.Models.UserRole? == LombardDB.Models.UserRole.Admin)
+            {
+                <span> | </span>
+                @Html.ActionLink("Видалити", "Delete", new { id = item.PaymentID })
+            }
+        </td>
+        </tr>
+    }
+</table>

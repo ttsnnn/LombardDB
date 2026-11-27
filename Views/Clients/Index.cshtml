@@ -1,0 +1,129 @@
+﻿@model IEnumerable<LombardDB.Clients>
+
+@{
+    ViewBag.Title = "Клієнти";
+}
+
+<h2>Клієнти</h2>
+
+<a href="@Url.Action("ExportClientsPdf", "Clients", new { searchString = ViewBag.SearchTerm, currentYearOnly = ViewBag.IsCurrentYear })" class="btn btn-danger" style="margin-bottom: 15px;">
+    <i class="glyphicon glyphicon-print"></i> Експорт клієнтів у PDF
+</a>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-heading">Пошук застави за ID</div>
+            <div class="panel-body">
+                @using (Html.BeginForm("Index", "Clients", FormMethod.Get, new { @class = "form-inline" }))
+                {
+                    @Html.TextBox("pawnID", null, new { @class = "form-control", placeholder = "Введіть ID застави..." })
+                    <button type="submit" class="btn btn-success">Знайти</button>
+                }
+                @if (ViewBag.PawnSearchResult != null)
+                {
+                    <p style="margin-top:10px;"><strong>Результат:</strong> @ViewBag.PawnSearchResult</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.FilterMessage != null)
+{
+    <div class="alert alert-info">@ViewBag.FilterMessage</div>
+}
+
+<div class="well" style="margin-bottom: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+    @using (Html.BeginForm("Index", "Clients", FormMethod.Get))
+    {
+        <div class="row">
+            <div class="col-md-3">
+                @Html.ActionLink("Сортувати (А-Я)", "Index", new { sortOrder = "name_asc" }, new { @class = "btn btn-info btn-block" })
+                <br />
+                @Html.ActionLink("Клієнти за поточний рік", "Index", new { currentYearOnly = true }, new { @class = "btn btn-warning btn-block" })
+            </div>
+
+            <div class="col-md-9">
+                <div class="form-inline text-right">
+                    <div class="form-group">
+                        <label>Прізвище:</label>
+                        @Html.TextBox("searchString", null, new { @class = "form-control", placeholder = "Пошук прізвища..." })
+                    </div>
+                    <div class="form-group" style="margin-left:10px;">
+                        <label>Паспорт №:</label>
+                        @Html.TextBox("passportQuery", null, new { @class = "form-control", placeholder = "Номер паспорта..." })
+                    </div>
+                    <input type="submit" value="Знайти" class="btn btn-primary" />
+                    @Html.ActionLink("Скинути", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<p>
+    @Html.ActionLink("Додати", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <tr>
+        <th>Ім'я</th>
+        <th>Прізвище</th>
+        <th>Номер паспорта</th>
+        <th>Дата видачі</th>
+        <th>Дії</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.FirstName)</td>
+            <td>@Html.DisplayFor(modelItem => item.LastName)</td>
+            <td>@Html.DisplayFor(modelItem => item.PassportNumber)</td>
+            <td>@item.PassportDate.ToShortDateString()</td>
+            <td>
+                @Html.ActionLink("Змінити", "Edit", new { id = item.ClientID }) |
+                @Html.ActionLink("Деталі", "Details", new { id = item.ClientID }) |
+                @Html.ActionLink("Платежі", "Index", new { clientPaymentsID = item.ClientID })
+
+                @if (Session["UserRole"] as LombardDB.Models.UserRole? == LombardDB.Models.UserRole.Admin)
+                {
+                    <span> | </span>
+                    @Html.ActionLink("Видалити", "Delete", new { id = item.ClientID })
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+@if (ViewBag.ClientPayments != null)
+{
+    <hr />
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <h3 class="panel-title">Історія платежів клієнта @ViewBag.SelectedClientName (Запит 9.4)</h3>
+        </div>
+        <table class="table table-bordered">
+            <tr class="info">
+                <th>Тип платежу</th>
+                <th>Сума (грн)</th>
+                <th>Дата</th>
+                <th>Предмет застави</th>
+            </tr>
+            @foreach (var p in (List<LombardDB.Payments>)ViewBag.ClientPayments)
+            {
+                <tr>
+                    <td>@(p.PaymentType ?? "Готівка")</td>
+                    <td><strong>@p.Amount.ToString("N2")</strong></td>
+                    <td>@p.PaymentDate.ToShortDateString()</td>
+                    <td>@(p.Pawns != null ? p.Pawns.ItemDescription : "Застава #" + p.PawnID)</td>
+                </tr>
+            }
+            @if (!((List<LombardDB.Payments>)ViewBag.ClientPayments).Any())
+            {
+                <tr><td colspan="4" class="text-center">Платежів не знайдено</td></tr>
+            }
+        </table>
+    </div>
+}

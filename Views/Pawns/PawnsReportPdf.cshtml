@@ -1,0 +1,60 @@
+﻿@model IEnumerable<LombardDB.Pawns>
+@{ Layout = null; }
+<html>
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 30px;
+            font-family: 'Arial';
+        }
+
+        .status-overdue {
+            color: red;
+            font-weight: bold;
+        }
+
+        .header-info {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <h2 class="text-center">Реєстр заставного майна</h2>
+        <p>Станом на: <b>@DateTime.Now.ToString("dd.MM.yyyy HH:mm")</b></p>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>Опис товару</th>
+                <th>Категорія</th>
+                <th>Клієнт</th>
+                <th>Дата видачі</th>
+                <th>Дата викупу</th>
+                <th>Сума (грн)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                bool isOverdue = item.DateOut.HasValue && item.DateOut.Value < DateTime.Today;
+                <tr>
+                    <td>@item.ItemDescription</td>
+                    <td>@item.Categories.CategoryName</td>
+                    <td>@item.Clients.LastName</td>
+                    <td>@item.DateIn.ToShortDateString()</td>
+                    <td class="@(isOverdue ? "status-overdue" : "")">
+                        @(item.DateOut.HasValue ? item.DateOut.Value.ToShortDateString() : "—")
+                        @(isOverdue ? "(Прострочено)" : "")
+                    </td>
+                    <td>@item.LoanAmount.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

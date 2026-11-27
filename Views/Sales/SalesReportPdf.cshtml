@@ -1,0 +1,35 @@
+﻿@model IEnumerable<LombardDB.Sales>
+@{ Layout = null; }
+<html>
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body style="padding: 30px;">
+    <h2 class="text-center">Звіт про продаж невикликнутого майна</h2>
+    <p class="text-center text-muted">Аналітичний звіт відділу реалізації</p>
+
+    <table class="table table-bordered">
+        <thead style="background-color: #337ab7; color: white;">
+            <tr>
+                <th>Дата продажу</th>
+                <th>Опис товару</th>
+                <th>Категорія</th>
+                <th>Продавець (Співробітник)</th>
+                <th>Ціна реалізації</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.SaleDate.ToShortDateString()</td>
+                    <td>@item.Pawns.ItemDescription</td>
+                    <td>@item.Pawns.Categories.CategoryName</td>
+                    <td>@item.Employes.PIP</td>
+                    <td><strong>@item.SalePrice.ToString("N2") грн</strong></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

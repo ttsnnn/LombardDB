@@ -1,0 +1,30 @@
+﻿@model IEnumerable<LombardDB.Pawns>
+
+@{
+    ViewBag.Title = "Застави співробітника";
+}
+
+<h2>Застави, які оформив: @ViewBag.EmployeeName</h2>
+
+<table class="table table-bordered">
+    <tr class="info">
+        <th>Опис товару</th>
+        <th>Клієнт</th>
+        <th>Дата прийому</th>
+        <th>Сума позики</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.ItemDescription)</td>
+            <td>@Html.DisplayFor(modelItem => item.Clients.LastName)</td>
+            <td>@item.DateIn.ToShortDateString()</td>
+            <td>@item.LoanAmount.ToString("N2") грн</td>
+        </tr>
+    }
+</table>
+
+<p>
+    @Html.ActionLink("Повернутися до списку співробітників", "Index", null, new { @class = "btn btn-default" })
+</p>

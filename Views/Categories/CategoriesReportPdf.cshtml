@@ -1,0 +1,46 @@
+﻿@model IEnumerable<LombardDB.Categories>
+@{ Layout = null; }
+<html>
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Arial';
+            padding: 20px;
+        }
+
+        .header {
+            border-bottom: 2px solid #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2 class="text-center">Звіт: Категорії товарів ломбарду</h2>
+        <p class="text-right">Дата: @DateTime.Now.ToString("dd.MM.yyyy HH:mm")</p>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr style="background-color: #f9f9f9;">
+                <th>Назва категорії</th>
+                <th>Кількість активних товарів</th>
+                <th>Опис / Умови</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var counts = ViewBag.CategoryCounts as Dictionary<int, int>;
+                int count = (counts != null && counts.ContainsKey(item.CategoryID)) ? counts[item.CategoryID] : 0;
+                <tr>
+                    <td><strong>@item.CategoryName</strong></td>
+                    <td class="text-center">@count</td>
+                    <td>@item.Description</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.csproj.user
+
+# Build output
+bin/
+obj/
+
+# NuGet packages
+packages/
+
+# Database backups and local database files
+Backup/
+*.bak
+*.mdf
+*.ldf
+
+# Test results
+TestResults/
+
+# Temporary files
+*.tmp
+*.log

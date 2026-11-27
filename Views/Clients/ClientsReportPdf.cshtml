@@ -1,0 +1,32 @@
+﻿@model IEnumerable<LombardDB.Clients>
+@{ Layout = null; }
+<html>
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+<body style="padding: 20px;">
+    <h2 class="text-center">Реєстр клієнтів ломбарду</h2>
+    <p class="text-right">Сформовано: @DateTime.Now.ToString("g")</p>
+    <table class="table table-bordered">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>ID</th>
+                <th>Прізвище та Ім'я</th>
+                <th>Паспорт</th>
+                <th>Дата видачі</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ClientID</td>
+                    <td>@item.LastName @item.FirstName @item.MiddleName</td>
+                    <td>@item.PassportSeries @item.PassportNumber</td>
+                    <td>@item.PassportDate.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,149 @@
+﻿@model IEnumerable<LombardDB.Categories>
+
+@{
+    ViewBag.Title = "Категорії";
+}
+
+<h2>Категорії</h2>
+
+<a href="@Url.Action("ExportToPdf", "Categories")" class="btn btn-danger">
+    <i class="glyphicon glyphicon-download-alt"></i> Завантажити PDF
+</a>
+
+@if (ViewBag.BestCategory != null)
+{
+    <div class="alert alert-success">
+        Найдорожча категорія (за сер. позикою):
+        <b>@ViewBag.BestCategory</b> (@ViewBag.MaxAvg.ToString("N2") грн)
+    </div>
+}
+
+<div class="well">
+    <div class="row">
+        <div class="col-md-6">
+            @using (Html.BeginForm("Index", "Categories", FormMethod.Get, new { @class = "form-inline" }))
+            {
+                <div class="form-group">
+                    <input type="text" name="searchItem" class="form-control" placeholder="Опис товару (напр. iPhone)" value="@ViewBag.SearchTerm" />
+                    <button type="submit" class="btn btn-primary">Знайти категорію</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="well">
+    <div class="btn-group">
+        @Html.ActionLink("Усі категорії", "Index", null, new { @class = "btn btn-default" })
+        @Html.ActionLink("Товари до 5000 грн", "Index", new { specialQuery = "cheap_items" }, new { @class = "btn btn-info" })
+        @Html.ActionLink("Ювелірні вироби (комісія)", "Index", new { specialQuery = "jewelry" }, new { @class = "btn btn-warning" })
+    </div>
+</div>
+
+<p>
+    @Html.ActionLink("Додати", "Create")
+</p>
+
+<table class="table table-striped">
+    <tr>
+        <th>Назва категорії</th>
+        <th>Кількість товарів</th>
+        <th>Опис</th>
+        <th>Дії</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        var counts = ViewBag.CategoryCounts as Dictionary<int, int>;
+        int count = (counts != null && counts.ContainsKey(item.CategoryID)) ? counts[item.CategoryID] : 0;
+
+        <tr>
+            <td>
+                <strong>@Html.DisplayFor(modelItem => item.CategoryName)</strong>
+            </td>
+            <td>@Html.DisplayFor(modelItem => item.Description)</td>
+            <td>
+                @Html.ActionLink("Терміни викупу: місяць", "Index", new { categoryFilter = item.CategoryID }, new { @class = "btn btn-xs btn-warning" }) |
+                @Html.ActionLink("Деталі", "Details", new { id = item.CategoryID })
+
+                <span> | </span>
+                @Html.ActionLink("Змінити", "Edit", new { id = item.CategoryID })
+
+                @if (Session["UserRole"] as LombardDB.Models.UserRole? == LombardDB.Models.UserRole.Admin)
+                {
+                    <span> | </span>
+                    @Html.ActionLink("Видалити", "Delete", new { id = item.CategoryID })
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+@if (ViewBag.SpecialResult != null)
+{
+    <hr />
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <h3 class="panel-title">@ViewBag.QueryTitle (Запит 8.2)</h3>
+        </div>
+        <div class="panel-body">
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th>Опис застави</th>
+                        <th>Сума позики (оцінка)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in (List<LombardDB.Pawns>)ViewBag.SpecialResult)
+                    {
+                        <tr>
+                            <td>@p.ItemDescription</td>
+                            <td><span class="label label-success">@p.LoanAmount.ToString("N2") грн</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (ViewBag.JewelryData != null)
+{
+    <hr />
+    <h3>Ювелірні вироби: Опис та комісія</h3>
+    <table class="table table-condensed table-bordered">
+        <tr class="active"><th>Опис товару</th><th>Комісія (%)</th></tr>
+        @foreach (var j in (List<LombardDB.Pawns>)ViewBag.JewelryData)
+        {
+            <tr>
+                <td>@j.ItemDescription</td>
+                <td>@j.Comission %</td>
+            </tr>
+        }
+    </table>
+}
+
+@if (ViewBag.ExpiringPawns != null)
+{
+    <hr />
+    <h3>Товари категорії "@ViewBag.SelectedCategoryName", термін яких спливає:</h3>
+    <table class="table table-bordered" style="background-color: #fffaf0;">
+        <tr class="warning">
+            <th>Товар</th>
+            <th>Клієнт</th>
+            <th>Дата викупу</th>
+            <th>Сума позики</th>
+        </tr>
+        @foreach (var pawn in (List<LombardDB.Pawns>)ViewBag.ExpiringPawns)
+        {
+            <tr>
+                <td>@pawn.ItemDescription</td>
+                <td>@pawn.Clients.LastName</td>
+                <td>@(pawn.DateOut.HasValue ? pawn.DateOut.Value.ToShortDateString() : "")</td>
+                <td>@pawn.LoanAmount.ToString("N2") грн</td>
+            </tr>
+        }
+    </table>
+}

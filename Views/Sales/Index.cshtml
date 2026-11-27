@@ -1,0 +1,73 @@
+﻿@model IEnumerable<LombardDB.Sales>
+@{
+    ViewBag.Title = "Продажі";
+}
+<h2>Продажі</h2>
+<a href="@Url.Action("ExportSalesPdf", "Sales")" class="btn btn-success">
+    <i class="glyphicon glyphicon-file"></i> Звіт про продажі (PDF)
+</a>
+
+<div class="row" style="margin-bottom: 20px; margin-top: 15px;">
+    <div class="col-md-3">
+        <div class="panel panel-success">
+            <div class="panel-heading">Загальний прибуток (Комісії)</div>
+            <div class="panel-body">
+                <h3 style="margin:0">@ViewBag.TotalCommission.ToString("N2") грн</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-info">
+            <div class="panel-heading">Топ категорія за продажами</div>
+            <div class="panel-body">
+                <h3 style="margin:0">@ViewBag.BestCategory</h3>
+                <small>Сума: @ViewBag.BestCategorySum.ToString("N2") грн</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p>
+    @Html.ActionLink("Додати", "Create")
+</p>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Дата продажу</th>
+            <th>Товар (Опис)</th>
+            <th>Продавець (ПІБ)</th>
+            <th>Ціна застави</th>
+            <th>Ціна продажу</th>
+            <th>Прибуток (+/-)</th>
+            <th>Інфо про покупця</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var difference = item.SalePrice - item.Pawns.LoanAmount;
+            <tr>
+                <td>@item.SaleDate.ToShortDateString()</td>
+                <td>
+                    @item.Pawns.ItemDescription
+                    <br />
+                    <small class="text-muted">@item.Pawns.Categories.CategoryName</small>
+                </td>
+                <td>@item.Employes.PIP</td>
+                <td>@item.Pawns.LoanAmount.ToString("N2")</td>
+                <td>@item.SalePrice.ToString("N2")</td>
+                <td style="color: @(difference >= 0 ? "green" : "red")">
+                    @(difference >= 0 ? "+" : "")@difference.ToString("N2")
+                </td>
+                <td>@item.BuyerInfo</td>
+                <td>
+                    @Html.ActionLink("Змінити", "Edit", new { id = item.SaleID }) |
+                    @Html.ActionLink("Деталі", "Details", new { id = item.SaleID }) |
+                    @Html.ActionLink("Видалити", "Delete", new { id = item.SaleID })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

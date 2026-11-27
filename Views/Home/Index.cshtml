@@ -1,0 +1,32 @@
+﻿@{ ViewBag.Title = "Головна - Ломбард"; }
+
+<div class="jumbotron">
+    <h1>Система управління ломбардом</h1>
+    <p class="lead">Оберіть розділ відповідно до вашої ролі:</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h3>Відділ адміністратора</h3>
+        <p>Керування співробітниками та аналіз продажів.</p>
+        <p>@Html.ActionLink("Продажі »", "Index", "Sales", null, new { @class = "btn btn-danger" })</p>
+        <p>@Html.ActionLink("Співробітники »", "Index", "Employes", null, new { @class = "btn btn-danger" })</p>
+        <p>@Html.ActionLink("Робота з виплатами »", "Index", "Payments", null, new { @class = "btn btn-success" })</p>
+        <p>@Html.ActionLink("Перейти до Категорій застав »", "Index", "Categories", null, new { @class = "btn btn-success" })</p>
+        <p>@Html.ActionLink("Перейти до Застав »", "Index", "Pawns", null, new { @class = "btn btn-primary" })</p>
+        <p>@Html.ActionLink("Перейти до Клієнтів »", "Index", "Clients", null, new { @class = "btn btn-primary" })</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Каса</h3>
+        <p>Прийом платежів та фіксація виплат по заставах.</p>
+        <p>@Html.ActionLink("Робота з виплатами »", "Index", "Payments", null, new { @class = "btn btn-success" })</p>
+        <p>@Html.ActionLink("Перейти до Категорій застав »", "Index", "Categories", null, new { @class = "btn btn-success" })</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Відділ менеджера-оцінювача</h3>
+        <p>Перегляд застав, позик, загальної суми.</p>        
+        <p>@Html.ActionLink("Перейти до Застав »", "Index", "Pawns", null, new { @class = "btn btn-primary" })</p>
+        <p>@Html.ActionLink("Перейти до Клієнтів »", "Index", "Clients", null, new { @class = "btn btn-primary" })</p>
+
+    </div>
+</div>

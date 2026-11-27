@@ -1,0 +1,114 @@
+﻿@model IEnumerable<LombardDB.Pawns>
+
+@{
+    ViewBag.Title = "Застави";
+}
+
+<h2>Застави</h2>
+
+<a href="@Url.Action("ExportPawnsPdf", "Pawns", new { filter = Request.QueryString["filter"] })" class="btn btn-danger">
+    <i class="glyphicon glyphicon-file"></i> Звіт у PDF
+</a>
+
+<div class="well" style="background: #f9f9f9; padding: 15px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 20px;">
+    @using (Html.BeginForm("Index", "Pawns", FormMethod.Get))
+    {
+        <div class="row">
+            <div class="col-md-6">
+                <span class="label label-primary" style="font-size: 1.1em;">
+                    Сума позик за місяць: @ViewBag.TotalLoanMonth.ToString("N2") грн
+                </span>
+            </div>
+            <div class="col-md-6 text-right">
+                @Html.TextBox("searchItem", null, new { @class = "form-control", style = "display:inline; width:200px;", placeholder = "Назва товару..." })
+                <input type="submit" value="Пошук для вітрини" class="btn btn-primary" />
+            </div>
+        </div>
+    }
+    <hr />
+    <div class="btn-group">
+        @Html.ActionLink("Всі застави", "Index", null, new { @class = "btn btn-default" })
+        @Html.ActionLink("Тижневий план", "Index", new { filter = "current_week" }, new { @class = "btn btn-info" })
+        @Html.ActionLink("Більше 2 застав", "Index", new { filter = "heavy_clients" }, new { @class = "btn btn-warning" })
+
+        @Html.ActionLink("Позики > 10к", "Index", new { filter = "high_value" }, new { @class = "btn btn-danger" })
+        @Html.ActionLink("Прийняті сьогодні", "Index", new { filter = "today_in" }, new { @class = "btn btn-success" })
+        @Html.ActionLink("Прострочені", "Index", new { filter = "overdue" }, new { @class = "btn btn-dark", style = "background-color: #333; color: white;" })
+    </div>
+</div>
+
+@if (ViewBag.Message != null)
+{<div class="alert alert-info">@ViewBag.Message</div>}
+
+@if (ViewBag.VitrinaSum != null)
+{
+    <div style="background-color: #e7f3fe; border-left: 6px solid #2196F3; padding: 15px; margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 1.2em;">
+            <strong>Результат розрахунку для вітрини:</strong>
+        </p>
+        <p style="margin: 5px 0 0 0;">
+            Товар: <u>@ViewBag.SearchTerm</u> |
+            Повна вартість (позика + комісія):
+            <b style="color: #d9534f; font-size: 1.4em;">@ViewBag.VitrinaSum.ToString("N2") грн</b>
+        </p>
+    </div>
+}
+
+<p>
+    @Html.ActionLink("Додати", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>Опис товару</th>
+        <th>Дата прийому</th>
+        <th>Дата викупу</th>
+        <th>Сума позики</th>
+        <th>Комісія (%)</th>
+        <th>Категорія</th>
+        <th>Клієнт (Ім'я)</th>
+        <th>Прийняв (ПІБ)</th>
+        <th>Дії</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ItemDescription)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateIn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateOut)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LoanAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Comission)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Categories.CategoryName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Clients.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Employes.PIP)
+            </td>
+            <td>
+                @Html.ActionLink("Змінити", "Edit", new { id = item.PawnID }, new { @class = "text-primary" }) |
+                @Html.ActionLink("Деталі", "Details", new { id = item.PawnID }, new { @class = "text-info" })
+
+                @if (Session["UserRole"] as LombardDB.Models.UserRole? == LombardDB.Models.UserRole.Admin)
+                {
+                    <span> | </span>
+                    @Html.ActionLink("Видалити", "Delete", new { id = item.PawnID }, new { @class = "text-danger" })
+                }
+            </td>
+        </tr>
+    }
+
+</table>

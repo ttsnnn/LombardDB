@@ -1,0 +1,123 @@
+﻿@model IEnumerable<LombardDB.UserLogs>
+
+<h2>Журнал дій користувачів</h2>
+
+@using (Html.BeginForm("Index", "UserLogs", FormMethod.Get))
+{
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label>Пошук за логіном:</label>
+                        <input type="text" name="userFilter"
+                               class="form-control"
+                               placeholder="Логін користувача..."
+                               value="@ViewBag.UserFilter" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label>Пошук за дією:</label>
+                        <input type="text" name="actionFilter"
+                               class="form-control"
+                               placeholder="Назва дії..."
+                               value="@ViewBag.ActionFilter" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>Дата від:</label>
+                        <input type="date" name="dateFrom"
+                               class="form-control"
+                               value="@ViewBag.DateFrom" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>Дата до:</label>
+                        <input type="date" name="dateTo"
+                               class="form-control"
+                               value="@ViewBag.DateTo" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="glyphicon glyphicon-search"></i>
+                                Фільтрувати
+                            </button>
+                            @Html.ActionLink("Скинути", "Index", null,
+                                new { @class = "btn btn-default" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@{
+    bool hasFilter = !string.IsNullOrEmpty(ViewBag.UserFilter as string)
+                  || !string.IsNullOrEmpty(ViewBag.ActionFilter as string)
+                  || !string.IsNullOrEmpty(ViewBag.DateFrom as string)
+                  || !string.IsNullOrEmpty(ViewBag.DateTo as string);
+}
+
+@if (hasFilter)
+{
+    <div class="alert alert-info">
+        Знайдено записів: <strong>@Model.Count()</strong>
+        @if (!string.IsNullOrEmpty(ViewBag.UserFilter as string))
+        {
+            <span> | Логін: <strong>@ViewBag.UserFilter</strong></span>
+        }
+        @if (!string.IsNullOrEmpty(ViewBag.ActionFilter as string))
+        {
+            <span> | Дія: <strong>@ViewBag.ActionFilter</strong></span>
+        }
+        @if (!string.IsNullOrEmpty(ViewBag.DateFrom as string))
+        {
+            <span> | Від: <strong>@ViewBag.DateFrom</strong></span>
+        }
+        @if (!string.IsNullOrEmpty(ViewBag.DateTo as string))
+        {
+            <span> | До: <strong>@ViewBag.DateTo</strong></span>
+        }
+    </div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr style="background-color: #f5f5f5;">
+            <th>Дата/Час</th>
+            <th>Користувач</th>
+            <th>Дія</th>
+            <th>Деталі</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Timestamp.ToString()</td>
+                    <td><strong>@item.UserLogin</strong></td>
+                    <td>@item.Action</td>
+                    <td>@item.Details</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    Записів не знайдено
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

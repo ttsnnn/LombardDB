@@ -1,0 +1,58 @@
+﻿@model LombardDB.Sales
+
+@{
+    ViewBag.Title = "Деталі";
+}
+
+<h2>Деталі</h2>
+
+<div>
+    <h4>Продажі</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.SaleDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SaleDate)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SalePrice)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SalePrice)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BuyerInfo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BuyerInfo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Employes.PIP)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Employes.PIP)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Pawns.ItemDescription)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Pawns.ItemDescription)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Змінити", "Edit", new { id = Model.SaleID }) |
+    @Html.ActionLink("Назад до списку", "Index")
+</p>

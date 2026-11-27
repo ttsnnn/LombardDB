@@ -1,0 +1,67 @@
+﻿@model LombardDB.Employes
+
+@{
+    ViewBag.Title = "Реєстрація працівника";
+}
+
+<div class="row" style="margin-top: 50px;">
+    <div class="col-md-6 col-md-offset-3">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title text-center"><strong>Реєстрація нового співробітника</strong></h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">ПІБ</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.PIP, new { htmlAttributes = new { @class = "form-control", placeholder = "Прізвище Ім'я По батькові" } })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Посада</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.Position, new SelectList(new[] { "Менеджер", "Касир", "Оцінювач", "Адмін" }), "Оберіть посаду", new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Логін</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.Login, new { htmlAttributes = new { @class = "form-control" } })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Пароль</label>
+                            <div class="col-md-9">
+                                @Html.PasswordFor(model => model.Password, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        @if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+                        }
+
+                        <div class="form-group">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-success btn-block">Зареєструвати</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="panel-footer text-center">
+                @Html.ActionLink("Вже є аккаунт? Увійти", "Login")
+            </div>
+        </div>
+    </div>
+</div>
